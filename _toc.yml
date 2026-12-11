@@ -69,7 +69,9 @@ parts:
     - file: topics/15b_template
       title: Template Method Pattern
   - file: exercises/practicum_adapter_pattern
-    title: Practicum
+    title: Practicum adapter
+  - file: exercises/practicum_template_method
+    title: Practicum template method
   - file: exercises/adapter_pattern
     title: Opgave adapter
   - file: exercises/facade_pattern

@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+
+
+<html lang="nl" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Practicum template method pattern &#8212; Objectgeoriënteerd Programmeren</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!-- 
+    this give us a css class that will be invisible only if js is disabled 
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=26a4bc78f4c0ddb94549" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=26a4bc78f4c0ddb94549" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=384b581d" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=949a1ff5" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2d50fd4e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=26a4bc78f4c0ddb94549"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=26a4bc78f4c0ddb94549" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=26a4bc78f4c0ddb94549" />
+
+    <script src="../_static/documentation_options.js?v=b028fc25"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=ff8fa330"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=efea14e4"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../_static/translations.js?v=5ce3cdba"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'exercises/practicum_template_method';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Zoeken" href="../search.html" />
+    <link rel="next" title="Opgave adapter pattern" href="adapter_pattern.html" />
+    <link rel="prev" title="Practicum adapter pattern" href="practicum_adapter_pattern.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="nl"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../about/syllabus.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_1.png" class="logo__image only-light" alt="Objectgeoriënteerd Programmeren - Home"/>
+    <img src="../_static/logo_1.png" class="logo__image only-dark pst-js-only" alt="Objectgeoriënteerd Programmeren - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Zoeken" aria-label="Zoeken" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Zoeken</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../about/syllabus.html">
+                    Welkom
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Over deze cursus</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../about/literatuur.html">Literatuur</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP2 – week 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_9.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/9a_design_patterns.html">Design Patterns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/9c_observer_pattern.html">Observer pattern</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="strategy_pattern.html">Rekenmachine</a></li>
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="observer_pattern.html">Practicum Observer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../problems/connect4/index.html">Opgave</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP2 – week2 </span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_10.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/10a_decorator.html">Decorator Pattern</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/10b_factory.html">Factory Pattern</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="pizza/index.html">Practicum decorator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cats/index.html">Practicum decorator 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="logger.html">Practicum factory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../problems/pizza/index.html">Opgave factory</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP2 – week 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_11.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/11a_singleton.html">Singleton Pattern</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/11b_command.html">Command Pattern</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="singleton_pattern.html">Practicum 1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="command_pattern.html">Practicum 2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../problems/logger/index.html">Opgave singleton 1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../problems/counter/index.html">Opgave singleton 2</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP2 – week 4</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_12.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/15a_adapter_pattern.html">Adapter Pattern</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/15b_template.html">Template Method Pattern</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="practicum_adapter_pattern.html">Practicum adapter</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Practicum template method</a></li>
+<li class="toctree-l1"><a class="reference internal" href="adapter_pattern.html">Opgave adapter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="facade_pattern.html">Opgave facade</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP2 – week 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_13.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/12b_iterator.html">Iterator Pattern</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/13a_composite.html">Composite Pattern</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="iterator/index.html">Practicum iterator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="composite/index.html">Practicum composite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../problems/forum/index.html">Opgave composite pattern</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP2 – week 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../course/week_14.html">Onderwerpen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/13b_state.html">State Pattern</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pinautomaat/index.html">Practicum state</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../problems/ordering_products/index.html">Opgave state 1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../problems/mix_case/index.html">Opgave state 2</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP2 – week 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../course/week_15.html">Onderwerpen</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../problems/patterns/1_alle_patterns.html">Practicum</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../problems/patterns/2_alle_patterns_mvc.html">Opgave 1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../problems/patterns/3_alle_patterns.html">Opgave 2</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP1 – Week 1</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_1.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/1a_inleiding.html">Inleiding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/1b_variabelen_en_operatoren.html">Variabelen en operatoren</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/1c_invoer_en_uitvoer.html">Invoer en uitvoer</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../support/install.html">Practicum</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/ex_1.html">Opgaven</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../problems/hello_world/index.html">Introductieopgaven</a></li>
+<li class="toctree-l2"><a class="reference internal" href="8-9_primitive_data.html">Primitieve datatypen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9a-9_variables_assignment.html">Variabelen</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP1 – Week 2</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_2.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/2a1_methoden.html">Methoden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/2a2_methoden_en_testen.html">Methoden en testen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/2b_condities_en_logica.html">Condities en logica</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/3a_lussen_en_strings.html">Lussen en strings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/3c_string_mystery.html">String Mystery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/4a_recursie.html">Recursie</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="debuggen_en_methoden.html">Practicum</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/ex_2.html">Opgaven</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../problems/calculator/index.html">Rekenmachine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12_12_if_statements.html">Condities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="string_loops.html">Strings en lussen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codingbat_strings.html">CodingBat Strings</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP1 – Week 3</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_3.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/4b_immutable_objecten.html">Immutabiliteit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/5a_mutable_klassen_en_objecten.html">Mutable klassen en objecten</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="objecten_maken_met_point.html">Practicum</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/ex_3.html">Opgaven</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="grote_getallen.html">Grote getallen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../problems/opgave-OptionalInt.html">De klasse `OptionalInt`</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../problems/opgave-LocalDate.html">De klasse `LocalDate`</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP1 – Week 4</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_4.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/5b_klassen_ontwerpen.html">Klassen ontwerpen</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/9b_threads.html">Practicum: multithreading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../topics/jars-importeren.html">Practicum: externe bibliotheken</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/ex_4.html">Opgaven</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../problems/class_design/index.html">Klassen ontwerpen en data-typen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cone/index.html">Klassen ontwerpen en TDD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nested_circles/index.html">Recursie en bibliotheken</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../problems/recursive_graphics/index.html">Recusieve plaatjes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codingbat_recursie.html">CodingBat recursie</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP1 – Week 5</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_5.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/6a_static_klassen.html">Static en klassen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/6a_collections.html">Arrays</a></li>
+
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="hypotheek.html">Practicum</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/ex_5.html">Opgaven</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../problems/verhuur/index.html">Voertuigen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codingbat_arrays.html">Codingbat Arrays</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP1 – Week 6</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_6.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/6b_javadoc.html">Javadoc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../topics/8b_exceptions.html">Exceptions</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/ex_6.html">Opgaven</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="exceptions_gooien.html">Exceptions gooien</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions_gebruiken.html">Exceptions gebruiken</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exceptions_en_bestanden.html">Exceptions en bestanden</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">OOP1 – Week 7</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/week_7.html">Onderwerpen</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../topics/8_interfaces.html">Interfaces</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../course/ex_7.html">Opgaven</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../problems/verhuur2/index.html">Vervolg verhuur-opgave</a></li>
+</ul><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><label class="sidebar-toggle primary-toggle btn btn-sm" for="__primary" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</label></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download deze pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/exercises/practicum_template_method.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download het bronbestand"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Afdrukken naar pdf"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Volledig scherm"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Zoeken" aria-label="Zoeken" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<label class="sidebar-toggle secondary-toggle btn btn-sm" for="__secondary"title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</label>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Practicum template method pattern</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Inhoud </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#doel">Doel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inleiding">Inleiding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-sale">Class Sale</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-textreport">Class TextReport</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-htmlreport">Class HtmlReport</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#main-methode">Main-methode</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#template-method-pattern">Template method pattern</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subklassen">Subklassen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uitbreiding">Uitbreiding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standaardimplementatie">Standaardimplementatie</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#template-method-pattern-en-hollywood-principle">Template method pattern en Hollywood principle</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="practicum-template-method-pattern">
+<h1>Practicum template method pattern<a class="headerlink" href="#practicum-template-method-pattern" title="Link to this heading">#</a></h1>
+<section id="doel">
+<h2>Doel<a class="headerlink" href="#doel" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Kennismaken met het template method pattern.</p></li>
+<li><p>Duplicatie van code verminderen door gebruik te maken van overerving.</p></li>
+</ul>
+</section>
+<section id="inleiding">
+<h2>Inleiding<a class="headerlink" href="#inleiding" title="Link to this heading">#</a></h2>
+<p>Een webshop wil rapportages kunnen genereren van de verkochte producten. Er zijn twee soorten rapportages: een rapportage in platte tekst en een rapportage in HTML.</p>
+<p>Beide rapportages bevatten een titel, een overzicht van de verkopen en de totale omzet. Het algoritme voor het genereren van een rapportage is voor beide formaten grotendeels hetzelfde. De manier waarop de gegevens worden weergegeven verschilt echter.</p>
+</section>
+<section id="class-sale">
+<h2>Class Sale<a class="headerlink" href="#class-sale" title="Link to this heading">#</a></h2>
+<p>Een verkoop wordt gerepresenteerd door de volgende immutable klasse:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kd">public</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Sale</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">product</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">quantity</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">price</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Sale</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">product</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">quantity</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">product</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">product</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">quantity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">quantity</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">price</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getProduct</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">product</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">getTotal</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">quantity</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">price</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>De methode <code class="docutils literal notranslate"><span class="pre">getTotal</span></code> geeft het totale bedrag van een verkoop terug (het aantal verkochte exemplaren maal de prijs per exemplaar).</p>
+</section>
+<section id="class-textreport">
+<h2>Class TextReport<a class="headerlink" href="#class-textreport" title="Link to this heading">#</a></h2>
+<p>De klasse <code class="docutils literal notranslate"><span class="pre">TextReport</span></code> genereert een rapportage in platte tekst:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">TextReport</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Sale</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sales</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">StringBuilder</span><span class="w"> </span><span class="n">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StringBuilder</span><span class="p">();</span>
+<span class="w">        </span><span class="n">report</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">&quot;Sales report\n&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">report</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">&quot;============\n&quot;</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Sale</span><span class="w"> </span><span class="n">sale</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">sales</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">report</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="n">sale</span><span class="p">.</span><span class="na">getProduct</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sale</span><span class="p">.</span><span class="na">getTotal</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;\n&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Sale</span><span class="w"> </span><span class="n">sale</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">sales</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">sale</span><span class="p">.</span><span class="na">getTotal</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">report</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">&quot;Total: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;\n&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">report</span><span class="p">.</span><span class="na">toString</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="class-htmlreport">
+<h2>Class HtmlReport<a class="headerlink" href="#class-htmlreport" title="Link to this heading">#</a></h2>
+<p>De klasse <code class="docutils literal notranslate"><span class="pre">HtmlReport</span></code> genereert een rapportage in HTML:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">HtmlReport</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">Sale</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sales</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">StringBuilder</span><span class="w"> </span><span class="n">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StringBuilder</span><span class="p">();</span>
+<span class="w">        </span><span class="n">report</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">&quot;&lt;h1&gt;Sales report&lt;/h1&gt;\n&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">report</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">&quot;&lt;ul&gt;\n&quot;</span><span class="p">);</span>
+
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Sale</span><span class="w"> </span><span class="n">sale</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">sales</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">report</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">&quot;&lt;li&gt;&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sale</span><span class="p">.</span><span class="na">getProduct</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;: &quot;</span>
+<span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">sale</span><span class="p">.</span><span class="na">getTotal</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;&lt;/li&gt;\n&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Sale</span><span class="w"> </span><span class="n">sale</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">sales</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">sale</span><span class="p">.</span><span class="na">getTotal</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">report</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">&quot;&lt;/ul&gt;\n&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">report</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">&quot;&lt;p&gt;Total: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;&lt;/p&gt;\n&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">report</span><span class="p">.</span><span class="na">toString</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>In dit practicum houden we de weergave van bedragen en de generatie van HTML eenvoudig. Je hoeft geen rekening te houden met afronding of speciale tekens in productnamen.</p>
+</section>
+<section id="main-methode">
+<h2>Main-methode<a class="headerlink" href="#main-methode" title="Link to this heading">#</a></h2>
+<p>Maak een nieuw project en neem de klassen <code class="docutils literal notranslate"><span class="pre">Sale</span></code>, <code class="docutils literal notranslate"><span class="pre">TextReport</span></code> en <code class="docutils literal notranslate"><span class="pre">HtmlReport</span></code> over.</p>
+<p>Maak een klasse <code class="docutils literal notranslate"><span class="pre">Main</span></code> met de volgende main-methode:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span>
+
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Sale</span><span class="o">&gt;</span><span class="w"> </span><span class="n">sales</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Sale</span><span class="p">(</span><span class="s">&quot;Keyboard&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mf">50.0</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Sale</span><span class="p">(</span><span class="s">&quot;Mouse&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mf">25.0</span><span class="p">),</span>
+<span class="w">            </span><span class="k">new</span><span class="w"> </span><span class="n">Sale</span><span class="p">(</span><span class="s">&quot;Monitor&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mf">250.0</span><span class="p">)</span>
+<span class="w">        </span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">TextReport</span><span class="w"> </span><span class="n">textReport</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TextReport</span><span class="p">();</span>
+<span class="w">        </span><span class="n">HtmlReport</span><span class="w"> </span><span class="n">htmlReport</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HtmlReport</span><span class="p">();</span>
+
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">textReport</span><span class="p">.</span><span class="na">generate</span><span class="p">(</span><span class="n">sales</span><span class="p">));</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">htmlReport</span><span class="p">.</span><span class="na">generate</span><span class="p">(</span><span class="n">sales</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Als alles goed is gegaan, is de uitvoer:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Sales report
+============
+Keyboard: 100.0
+Mouse: 75.0
+Monitor: 250.0
+Total: 425.0
+
+&lt;h1&gt;Sales report&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;Keyboard: 100.0&lt;/li&gt;
+&lt;li&gt;Mouse: 75.0&lt;/li&gt;
+&lt;li&gt;Monitor: 250.0&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Total: 425.0&lt;/p&gt;
+</pre></div>
+</div>
+</section>
+<section id="template-method-pattern">
+<h2>Template method pattern<a class="headerlink" href="#template-method-pattern" title="Link to this heading">#</a></h2>
+<p>Bekijk de methode <code class="docutils literal notranslate"><span class="pre">generate</span></code> in beide klassen. Welke delen van het algoritme komen overeen en welke delen verschillen?</p>
+<p>Om duplicatie van code te verminderen gaan we gebruikmaken van het template method pattern. De stappen van het algoritme worden vastgelegd in een abstracte superklasse. De subklassen implementeren de stappen die specifiek zijn voor het formaat van de rapportage.</p>
+<p>Maak de abstracte klasse <code class="docutils literal notranslate"><span class="pre">SalesReport</span></code> met de volgende methoden:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">generate(List&lt;Sale&gt;</span> <span class="pre">sales)</span></code>: genereert een rapportage. Dit is de template method. Maak deze methode <code class="docutils literal notranslate"><span class="pre">final</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">header()</span></code>: retourneert de kop van de rapportage.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">formatSale(Sale</span> <span class="pre">sale)</span></code>: retourneert de weergave van één verkoop.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">calculateTotal(List&lt;Sale&gt;</span> <span class="pre">sales)</span></code>: berekent de totale omzet. Maak deze methode <code class="docutils literal notranslate"><span class="pre">private</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">footer(double</span> <span class="pre">total)</span></code>: retourneert de afsluiting van de rapportage, inclusief de totale omzet.</p></li>
+</ul>
+<p>De methoden <code class="docutils literal notranslate"><span class="pre">header</span></code>, <code class="docutils literal notranslate"><span class="pre">formatSale</span></code> en <code class="docutils literal notranslate"><span class="pre">footer</span></code> zijn abstract en worden <code class="docutils literal notranslate"><span class="pre">protected</span></code> gedeclareerd. Deze methoden moeten door de subklassen worden geïmplementeerd.</p>
+<p>Implementeer de methoden <code class="docutils literal notranslate"><span class="pre">calculateTotal</span></code> en <code class="docutils literal notranslate"><span class="pre">generate</span></code>. De methode <code class="docutils literal notranslate"><span class="pre">generate</span></code> bouwt de rapportage op door eerst de kop toe te voegen, vervolgens voor iedere verkoop <code class="docutils literal notranslate"><span class="pre">formatSale</span></code> aan te roepen en ten slotte de afsluiting met de berekende totale omzet toe te voegen.</p>
+</section>
+<section id="subklassen">
+<h2>Subklassen<a class="headerlink" href="#subklassen" title="Link to this heading">#</a></h2>
+<p>Laat de klassen <code class="docutils literal notranslate"><span class="pre">TextReport</span></code> en <code class="docutils literal notranslate"><span class="pre">HtmlReport</span></code> overerven van <code class="docutils literal notranslate"><span class="pre">SalesReport</span></code>.</p>
+<p>Verwijder de methode <code class="docutils literal notranslate"><span class="pre">generate</span></code> uit beide subklassen en implementeer de abstracte methoden. Gebruik hiervoor de code uit de oorspronkelijke implementaties.</p>
+<p>De code om over de lijst met verkopen te itereren en om de totale omzet te berekenen komt nu alleen nog voor in de superklasse.</p>
+<p>Verander in de main-methode de volgende twee regels:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="n">SalesReport</span><span class="w"> </span><span class="n">textReport</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TextReport</span><span class="p">();</span>
+<span class="n">SalesReport</span><span class="w"> </span><span class="n">htmlReport</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HtmlReport</span><span class="p">();</span>
+</pre></div>
+</div>
+<p>Test de main-methode opnieuw. Als alles goed is gegaan, is de uitvoer niet veranderd.</p>
+</section>
+<section id="uitbreiding">
+<h2>Uitbreiding<a class="headerlink" href="#uitbreiding" title="Link to this heading">#</a></h2>
+<p>De webshop wil ook rapportages in Markdown kunnen genereren.</p>
+<p>Maak de klasse <code class="docutils literal notranslate"><span class="pre">MarkdownReport</span></code>. De klasse moet bij gebruik met dezelfde lijst van verkopen de volgende string opleveren:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># Sales report
+
+- Keyboard: 100.0
+- Mouse: 75.0
+- Monitor: 250.0
+
+**Total: 425.0**
+</pre></div>
+</div>
+<p>Maak gebruik van de klasse <code class="docutils literal notranslate"><span class="pre">SalesReport</span></code>. De bestaande rapportageklassen mogen niet gewijzigd worden.</p>
+<p>Voeg de volgende code toe aan de main-methode om de nieuwe rapportage te testen:</p>
+<div class="highlight-java notranslate"><div class="highlight"><pre><span></span><span class="n">SalesReport</span><span class="w"> </span><span class="n">markdownReport</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MarkdownReport</span><span class="p">();</span>
+<span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">markdownReport</span><span class="p">.</span><span class="na">generate</span><span class="p">(</span><span class="n">sales</span><span class="p">));</span>
+</pre></div>
+</div>
+</section>
+<section id="standaardimplementatie">
+<h2>Standaardimplementatie<a class="headerlink" href="#standaardimplementatie" title="Link to this heading">#</a></h2>
+<p>Sommige rapportages zijn alleen bedoeld voor intern gebruik. Aan het einde van deze rapportages moet daarom de volgende tekst worden toegevoegd:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>This report is for internal use only.
+</pre></div>
+</div>
+<p>Voeg aan de klasse <code class="docutils literal notranslate"><span class="pre">SalesReport</span></code> een methode <code class="docutils literal notranslate"><span class="pre">disclaimer()</span></code> toe. Deze methode retourneert een <code class="docutils literal notranslate"><span class="pre">String</span></code> en heeft een standaardimplementatie die een lege string retourneert. Subklassen mogen deze methode herdefiniëren.</p>
+<p>Pas de template method aan zodat deze ook de string die door <code class="docutils literal notranslate"><span class="pre">disclaimer()</span></code> wordt geretourneerd aan het einde van de rapportage toevoegt.</p>
+<p>Herdefinieer de methode <code class="docutils literal notranslate"><span class="pre">disclaimer()</span></code> in de klasse <code class="docutils literal notranslate"><span class="pre">MarkdownReport</span></code>, zodat alleen deze rapportage de bovenstaande tekst bevat. Zorg voor een lege regel tussen de totale omzet en de disclaimer.</p>
+<p>Test de main-methode. De uitvoer van de rapportages in platte tekst en HTML moet hetzelfde zijn gebleven. De Markdown-rapportage bevat nu ook de disclaimer.</p>
+</section>
+<section id="template-method-pattern-en-hollywood-principle">
+<h2>Template method pattern en Hollywood principle<a class="headerlink" href="#template-method-pattern-en-hollywood-principle" title="Link to this heading">#</a></h2>
+<p>In de implementatie van het template method pattern wordt onderscheid gemaakt tussen de template method en verschillende soorten stappen van het algoritme.</p>
+<p>Geef aan welke methode in jouw implementatie de template method is. Welke methoden moeten door subklassen worden geïmplementeerd, welke mogen door subklassen worden hergedefinieerd en welke kunnen niet worden hergedefinieerd?</p>
+<p>Waarom is de methode <code class="docutils literal notranslate"><span class="pre">generate</span></code> als <code class="docutils literal notranslate"><span class="pre">final</span></code> gedeclareerd?</p>
+<p>In de theorie wordt het Hollywood principle (“Don’t call us, we’ll call you”) beschreven. Leg uit hoe dit principe in jouw implementatie terugkomt. Welke klasse bepaalt wanneer de methoden van de subklassen worden aangeroepen?</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./exercises"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="practicum_adapter_pattern.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">vorige</p>
+        <p class="prev-next-title">Practicum adapter pattern</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="adapter_pattern.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">volgende</p>
+        <p class="prev-next-title">Opgave adapter pattern</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Inhoud
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#doel">Doel</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inleiding">Inleiding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-sale">Class Sale</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-textreport">Class TextReport</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-htmlreport">Class HtmlReport</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#main-methode">Main-methode</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#template-method-pattern">Template method pattern</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subklassen">Subklassen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uitbreiding">Uitbreiding</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#standaardimplementatie">Standaardimplementatie</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#template-method-pattern-en-hollywood-principle">Template method pattern en Hollywood principle</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Door Hanzehogeschool Groningen
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=26a4bc78f4c0ddb94549"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=26a4bc78f4c0ddb94549"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

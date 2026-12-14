@@ -10,4 +10,4 @@ unzip -d /tmp/ijava /tmp/ijava-1.3.0.zip
 cp scripts/kernel.json /tmp/ijava/java/
 
 # Install
-jpython -m jupyter_client.kernelspecapp install --sys-prefix /tmp/ijava/java/
+python -m jupyter_client.kernelspecapp install --sys-prefix /tmp/ijava/java/

@@ -6,8 +6,8 @@ wget -P /tmp https://github.com/SpencerPark/IJava/releases/download/v1.3.0/ijava
 # Unpack
 unzip -d /tmp/ijava /tmp/ijava-1.3.0.zip
 
-# Install
-sudo jupyter kernelspec install /tmp/ijava/java/
-
 # Copy hardcoded path spec
-sudo cp scripts/kernel.json /usr/local/share/jupyter/kernels/java/
+cp scripts/kernel.json /tmp/ijava/java/
+
+# Install
+jupyter kernelspec install --sys-prefix /tmp/ijava/java/
